@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="kn">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mookambika Fancy & Fiber Stores | Nittur, Hosanagar</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@400;600;700&family=Noto+Serif+Kannada:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --orange:   #E8500A;
+    --orange-dk:#C23E00;
+    --orange-lt:#FFF0E8;
+    --white:    #FFFFFF;
+    --offwhite: #F7F7F5;
+    --charcoal: #1A1A18;
+    --muted:    #6B6B63;
+    --border:   #E8E8E4;
+    --r-sm: 12px;
+    --r-md: 18px;
+    --r-lg: 28px;
+    --shadow: 0 2px 16px rgba(0,0,0,0.07);
+    --shadow-lg: 0 6px 32px rgba(0,0,0,0.11);
+
+    /* aliases so existing references still work */
+    --saffron:  var(--orange);
+    --deep:     var(--charcoal);
+    --gold:     var(--orange-lt);
+    --cream:    var(--offwhite);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', 'Noto Sans Kannada', sans-serif;
+    background: var(--offwhite);
+    color: var(--charcoal);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── TOP BAR ── */
+  .topbar {
+    background: var(--orange);
+    color: white;
+    text-align: center;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    padding: 7px 16px;
+    font-weight: 600;
+  }
+
+  /* ── NAV ── */
+  nav {
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 18px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  }
+
+  .nav-logo { display: flex; align-items: center; gap: 10px; }
+
+  .logo-mark {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    background: var(--saffron);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+
+  /* SVG M monogram */
+  .logo-mark svg { width: 22px; height: 22px; }
+
+  .logo-main {
+    font-family: 'Noto Serif Kannada', serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--charcoal);
+  }
+
+  .logo-sub {
+    font-size: 10px;
+    color: var(--muted);
+    font-weight: 500;
+  }
+
+  .nav-cta {
+    background: var(--saffron);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    padding: 8px 18px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    letter-spacing: 0.02em;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    min-height: 88vw;
+    max-height: 520px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+  }
+
+  .hero-img {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    object-fit: cover;
+    filter: brightness(0.52);
+  }
+
+  .hero-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.82) 30%, transparent 70%);
+  }
+
+  .hero-stripe {
+    position: absolute; top: 0; right: 0;
+    width: 120px; height: 100%;
+    background: linear-gradient(135deg, transparent 50%, rgba(232,80,10,0.10) 50%);
+    pointer-events: none;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    padding: 28px 20px 32px;
+    color: white;
+    animation: fadeUp 0.7s ease both;
+  }
+
+  .hero-eyebrow {
+    display: inline-block;
+    background: var(--orange-lt);
+    color: var(--orange);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    padding: 4px 12px;
+    border-radius: 50px;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+  }
+
+  .hero-title {
+    font-family: 'Noto Serif Kannada', serif;
+    font-size: clamp(24px, 7vw, 38px);
+    font-weight: 700;
+    line-height: 1.15;
+    margin-bottom: 6px;
+  }
+
+  .hero-sub {
+    font-size: 13px;
+    opacity: 0.82;
+    margin-bottom: 4px;
+  }
+
+  .hero-kannada {
+    font-family: 'Noto Sans Kannada', sans-serif;
+    font-size: 15px;
+    color: rgba(255,255,255,0.80);
+    margin-bottom: 22px;
+    font-weight: 600;
+  }
+
+  .hero-badges { display: flex; gap: 8px; flex-wrap: wrap; }
+
+  .badge {
+    background: rgba(255,255,255,0.13);
+    backdrop-filter: blur(6px);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: white;
+    font-size: 11px;
+    padding: 5px 13px;
+    border-radius: 50px;
+    font-weight: 500;
+  }
+
+  /* ── STATS ── */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    background: var(--charcoal);
+    animation: fadeUp 0.7s 0.15s ease both;
+  }
+
+  .stat-item {
+    padding: 16px 8px;
+    text-align: center;
+    color: white;
+    border-right: 1px solid rgba(255,255,255,0.12);
+  }
+
+  .stat-item:last-child { border-right: none; }
+
+  .stat-num {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--orange);
+  }
+
+  .stat-label {
+    font-size: 10px;
+    opacity: 0.72;
+    margin-top: 3px;
+    font-family: 'Noto Sans Kannada', sans-serif;
+  }
+
+  /* ── SECTIONS ── */
+  section { padding: 36px 18px; }
+
+  .section-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--saffron);
+    margin-bottom: 6px;
+  }
+
+  .section-label::before {
+    content: '';
+    display: block;
+    width: 18px; height: 2px;
+    background: var(--saffron);
+    border-radius: 2px;
+  }
+
+  .section-title {
+    font-family: 'Noto Serif Kannada', serif;
+    font-size: clamp(20px, 5.5vw, 28px);
+    font-weight: 700;
+    color: var(--charcoal);
+    margin-bottom: 4px;
+  }
+
+  .section-kannada {
+    font-family: 'Noto Sans Kannada', sans-serif;
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 20px;
+  }
+
+  /* ── ABOUT ── */
+  .about-bg {
+    background: white;
+    border-radius: var(--r-lg);
+    padding: 24px 18px;
+    box-shadow: var(--shadow);
+  }
+
+  .about-text {
+    font-size: 14.5px;
+    color: var(--muted);
+    line-height: 1.75;
+    margin-bottom: 14px;
+  }
+
+  .about-highlight {
+    background: var(--orange-lt);
+    border-left: 4px solid var(--orange);
+    border-radius: 0 var(--r-sm) var(--r-sm) 0;
+    padding: 12px 16px;
+    font-size: 13.5px;
+    color: var(--orange-dk);
+    font-weight: 600;
+    font-family: 'Noto Sans Kannada', sans-serif;
+  }
+
+  .about-highlight span {
+    font-size: 11px;
+    font-weight: 400;
+    color: var(--muted);
+    display: block;
+    margin-top: 4px;
+    font-family: 'Inter', sans-serif;
+  }
+
+  /* ── PRODUCTS ── */
+  .products-bg { background: var(--cream); }
+
+  .product-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+
+  .product-card {
+    background: white;
+    border-radius: var(--r-md);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .product-card:active { transform: scale(0.97); }
+
+  .product-img-wrap {
+    position: relative;
+    padding-top: 90%;
+    overflow: hidden;
+    background: var(--offwhite);
+  }
+
+  .product-img-wrap img {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+  }
+
+  .product-card:hover .product-img-wrap img { transform: scale(1.06); }
+
+  .product-tag {
+    position: absolute;
+    top: 8px; left: 8px;
+    background: var(--saffron);
+    color: white;
+    font-size: 9px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 50px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .product-body { padding: 12px 12px 14px; }
+
+  .product-name {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--charcoal);
+    margin-bottom: 2px;
+    line-height: 1.3;
+  }
+
+  .product-name-kn {
+    font-family: 'Noto Sans Kannada', sans-serif;
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  .product-desc {
+    font-size: 11.5px;
+    color: var(--muted);
+    margin-top: 5px;
+    line-height: 1.5;
+  }
+
+  /* ── BANNER ── */
+  .banner {
+    margin: 0 18px;
+    border-radius: var(--r-lg);
+    background: linear-gradient(135deg, var(--charcoal) 0%, #2A2A26 100%);
+    color: white;
+    padding: 28px 24px;
+  }
+
+  .banner-kn {
+    font-family: 'Noto Sans Kannada', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--orange);
+    margin-bottom: 8px;
+  }
+
+  .banner-en {
+    font-size: 13px;
+    opacity: 0.85;
+    margin-bottom: 20px;
+    line-height: 1.65;
+  }
+
+  .banner-btn {
+    display: inline-block;
+    background: var(--orange);
+    color: white;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 11px 22px;
+    border-radius: 50px;
+    text-decoration: none;
+  }
+
+  /* ── TRUST ── */
+  .trust-section { background: white; }
+
+  .trust-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .trust-card {
+    background: var(--cream);
+    border-radius: var(--r-md);
+    padding: 18px 14px;
+    border: 1.5px solid var(--border);
+    text-align: center;
+  }
+
+  /* Small saffron rule instead of icon */
+  .trust-card-rule {
+    width: 28px; height: 3px;
+    background: var(--saffron);
+    border-radius: 2px;
+    margin: 0 auto 10px;
+  }
+
+  .trust-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--charcoal);
+    margin-bottom: 5px;
+  }
+
+  .trust-desc {
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.55;
+    font-family: 'Noto Sans Kannada', sans-serif;
+  }
+
+  /* ── GALLERY ── */
+  .gallery-strip {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    padding: 0 18px 4px;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .gallery-strip::-webkit-scrollbar { display: none; }
+
+  .gallery-item {
+    flex: 0 0 140px;
+    height: 140px;
+    border-radius: var(--r-md);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    background: var(--offwhite);
+  }
+
+  .gallery-item img { width: 100%; height: 100%; object-fit: cover; }
+
+  /* ── VISIT ── */
+  .visit-section { background: var(--cream); }
+
+  .visit-card {
+    background: white;
+    border-radius: var(--r-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+
+  /* Map placeholder — clean green tile, no pin emoji */
+  .map-tile {
+    height: 180px;
+    background: linear-gradient(135deg, var(--orange-lt) 0%, #FFD9C4 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    border-bottom: 2px solid var(--border);
+    cursor: pointer;
+    text-decoration: none;
+  }
+
+  .map-tile-label {
+    font-size: 12px;
+    color: var(--orange-dk);
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  /* Inline SVG map pin */
+  .map-tile svg { width: 36px; height: 36px; }
+
+  .visit-info { padding: 20px 18px; }
+
+  .info-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 13px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .info-row:last-child { border-bottom: none; }
+
+  /* Saffron dot instead of emoji icon */
+  .info-dot {
+    width: 10px; height: 10px;
+    background: var(--saffron);
+    border-radius: 50%;
+    margin-top: 5px;
+    flex-shrink: 0;
+  }
+
+  .info-label {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--saffron);
+    margin-bottom: 3px;
+  }
+
+  .info-value {
+    font-size: 13.5px;
+    color: var(--charcoal);
+    font-weight: 500;
+  }
+
+  .info-value-kn {
+    font-family: 'Noto Sans Kannada', sans-serif;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .call-btn {
+    display: block;
+    width: 100%;
+    background: var(--saffron);
+    color: white;
+    text-align: center;
+    font-size: 15px;
+    font-weight: 700;
+    padding: 17px;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    font-family: 'Noto Sans Kannada', sans-serif;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--charcoal);
+    color: white;
+    padding: 28px 18px 40px;
+    text-align: center;
+  }
+
+  .footer-logo-text {
+    font-family: 'Noto Serif Kannada', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--orange);
+  }
+
+  .footer-tagline {
+    font-family: 'Noto Sans Kannada', sans-serif;
+    font-size: 13px;
+    opacity: 0.68;
+    margin-bottom: 18px;
+  }
+
+  .footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+  }
+
+  .footer-links a {
+    color: rgba(255,255,255,0.6);
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+  }
+
+  .footer-copy {
+    font-size: 11px;
+    opacity: 0.4;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding-top: 16px;
+    margin-top: 8px;
+  }
+
+  /* ── FAB ── */
+  .fab {
+    position: fixed;
+    bottom: 20px; right: 16px;
+    z-index: 200;
+    background: var(--saffron);
+    color: white;
+    border-radius: 50px;
+    padding: 13px 20px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 700;
+    box-shadow: 0 6px 24px rgba(232,115,10,0.45);
+    text-decoration: none;
+    transition: transform 0.2s;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .fab:active { transform: scale(0.95); }
+
+  /* FAB phone icon — inline SVG */
+  .fab svg { width: 16px; height: 16px; }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (min-width: 480px) {
+    .product-grid { grid-template-columns: repeat(3, 1fr); }
+    .trust-grid   { grid-template-columns: repeat(4, 1fr); }
+  }
+
+  @media (min-width: 700px) {
+    nav { padding: 12px 32px; }
+    section { padding: 48px 32px; }
+    .hero { max-height: 620px; }
+    .banner { margin: 0 32px; }
+    .gallery-strip { padding: 0 32px 4px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">ಹೊಸ ಉತ್ಪನ್ನಗಳು ಬಂದಿವೆ &mdash; New arrivals every week &mdash; Nittur, Hosanagar</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <div class="logo-mark">
+      <!-- M monogram -->
+      <svg viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <text x="2" y="17" font-family="Georgia,serif" font-size="18" font-weight="700" fill="white">M</text>
+      </svg>
+    </div>
+    <div>
+      <div class="logo-main">Mookambika Stores</div>
+      <div class="logo-sub">Nittur &middot; Hosanagar &middot; Shimoga</div>
+    </div>
+  </div>
+  <a class="nav-cta" href="tel:6363394616">Call Us</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" style="padding:0;">
+  <img class="hero-img"
+    src="ChatGPT Image Jun 15, 2026, 11_42_08 PM.png"
+    alt="Colorful fancy store" loading="eager" />
+  <div class="hero-overlay"></div>
+  <div class="hero-stripe"></div>
+  <div class="hero-content">
+    <span class="hero-eyebrow">ನಿಟ್ಟೂರು &middot; ಹೊಸನಗರ</span>
+    <h1 class="hero-title">Mookambika Fancy &amp; Fiber Stores</h1>
+    <p class="hero-sub">Your one-stop shop for fancy goods &amp; home essentials</p>
+    <p class="hero-kannada">ಉತ್ತಮ ಗುಣಮಟ್ಟ &bull; ಸೂಕ್ತ ಬೆಲೆ &bull; ಸಿರಿ ನಗುವ ಸೇವೆ</p>
+    <div class="hero-badges">
+      <span class="badge">Fancy Items</span>
+      <span class="badge">Fiber &amp; Cloth</span>
+      <span class="badge">Gifts</span>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat-item">
+    <div class="stat-num">500+</div>
+    <div class="stat-label">ಉತ್ಪನ್ನಗಳು<br/>Products</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">15+</div>
+    <div class="stat-label">ವರ್ಷಗಳ ಸೇವೆ<br/>Years Serving</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">1000+</div>
+    <div class="stat-label">ಸಂತೋಷದ ಗ್ರಾಹಕರು<br/>Happy Customers</div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section>
+  <div class="section-label">ನಮ್ಮ ಬಗ್ಗೆ</div>
+  <h2 class="section-title">About Our Store</h2>
+  <p class="section-kannada">ಮೂಕಾಂಬಿಕಾ ಫ್ಯಾನ್ಸಿ ಮತ್ತು ಫೈಬರ್ ಸ್ಟೋರ್ಸ್</p>
+  <div class="about-bg">
+    <p class="about-text">
+      Nestled in the heart of <strong>Nittur, Hosanagar Taluk, Shimoga District</strong>, Mookambika Fancy &amp; Fiber Stores has been a beloved shopping destination for families across the region. We offer a wide variety of fancy goods, fiber materials, home d&eacute;cor, and everyday essentials &mdash; all under one roof.
+    </p>
+    <p class="about-text">
+      From decorative items and useful household accessories to gift articles, we take pride in offering quality products at affordable prices. Our warm, friendly service makes every visit feel like family.
+    </p>
+    <div class="about-highlight">
+      ದೇವಿ ಮೂಕಾಂಬಿಕಾ ಅವರ ಹೆಸರಲ್ಲಿ ನಡೆಯುವ ನಮ್ಮ ಅಂಗಡಿ ನಿಮಗೆ ಸ್ವಾಗತ ನೀಡುತ್ತದೆ!
+      <span>Blessed by Goddess Mookambika &mdash; serving you with devotion &amp; care.</span>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products-bg" style="padding-top:0;">
+  <div class="section-label">ನಮ್ಮ ವಸ್ತುಗಳು</div>
+  <h2 class="section-title">What We Offer</h2>
+  <p class="section-kannada">ಫ್ಯಾನ್ಸಿ ಸಾಮಾನುಗಳು &bull; ಫೈಬರ್ ವಸ್ತುಗಳು</p>
+
+  <div class="product-grid">
+
+    <div class="product-card">
+      <div class="product-img-wrap">
+        <img src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=400&q=75" alt="Decorative Accessories" loading="lazy" />
+        <span class="product-tag">Popular</span>
+      </div>
+      <div class="product-body">
+        <div class="product-name">Decorative Accessories</div>
+        <div class="product-name-kn">ಅಲಂಕಾರಿಕ ಸರಂಜามು</div>
+        <p class="product-desc">Trims, ribbons, decorative pieces &amp; accents for home and gifts</p>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img-wrap">
+        <img src="https://images.unsplash.com/photo-1585386959984-a4155224a1ad?w=400&q=75" alt="Fancy Items" loading="lazy" />
+        <span class="product-tag">New</span>
+      </div>
+      <div class="product-body">
+        <div class="product-name">Fancy Articles</div>
+        <div class="product-name-kn">ಫ್ಯಾನ್ಸಿ ಸಾಮಾನು</div>
+        <p class="product-desc">Accessories, bangles, hairbands &amp; decorative gift items</p>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img-wrap">
+        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&q=75" alt="Household Essentials" loading="lazy" />
+      </div>
+      <div class="product-body">
+        <div class="product-name">Household Essentials</div>
+        <div class="product-name-kn">ಗೃಹೋಪಯೋಗಿ ವಸ್ತುಗಳು</div>
+        <p class="product-desc">Useful everyday items and practical home accessories</p>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img-wrap">
+        <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=400&q=75" alt="Home Decor" loading="lazy" />
+      </div>
+      <div class="product-body">
+        <div class="product-name">Home Decor</div>
+        <div class="product-name-kn">ಮನೆ ಅಲಂಕಾರ</div>
+        <p class="product-desc">Curtains, cushions, fiber items &amp; decorative accents</p>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img-wrap">
+        <img src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f?w=400&q=75" alt="Gifts" loading="lazy" />
+      </div>
+      <div class="product-body">
+        <div class="product-name">Gift Articles</div>
+        <div class="product-name-kn">ಉಡುಗೊರೆ ಸಾಮಾನು</div>
+        <p class="product-desc">Perfect gifts for weddings, festivals &amp; birthdays</p>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img-wrap">
+        <img src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=400&q=75" alt="Kids Items" loading="lazy" />
+        <span class="product-tag">Kids</span>
+      </div>
+      <div class="product-body">
+        <div class="product-name">Kids Section</div>
+        <div class="product-name-kn">ಮಕ್ಕಳ ವಿಭಾಗ</div>
+        <p class="product-desc">Toys, accessories &amp; stationery for children</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- BANNER -->
+<div class="banner">
+  <div class="banner-kn">ಹಬ್ಬದ ವಿಶೇಷ ಕೊಡುಗೆ!</div>
+  <p class="banner-en">
+    Festival season is here. Visit us for special collections for Dasara, Diwali &amp; more. New arrivals every week &mdash; something for everyone.
+  </p>
+  <a class="banner-btn" href="tel:6363394616">ಈಗಲೇ ಕರೆ ಮಾಡಿ</a>
+</div>
+
+<!-- TRUST -->
+<section class="trust-section">
+  <div class="section-label">ನಮ್ಮ ವಿಶೇಷತೆ</div>
+  <h2 class="section-title">Why Customers Love Us</h2>
+  <p class="section-kannada">ಗ್ರಾಹಕರ ವಿಶ್ವಾಸ ನಮ್ಮ ಬಲ</p>
+
+  <div class="trust-grid">
+    <div class="trust-card">
+      <div class="trust-card-rule"></div>
+      <div class="trust-title">Best Prices</div>
+      <div class="trust-desc">ಉತ್ತಮ ಬೆಲೆಯಲ್ಲಿ ಉತ್ಕೃಷ್ಟ ಗುಣಮಟ್ಟ</div>
+    </div>
+    <div class="trust-card">
+      <div class="trust-card-rule"></div>
+      <div class="trust-title">Friendly Service</div>
+      <div class="trust-desc">ನಮ್ಮ ಸೇವೆ ಅನ್ನಿಸುತ್ತದೆ ಮನೆಯ ಹಾಗೆ</div>
+    </div>
+    <div class="trust-card">
+      <div class="trust-card-rule"></div>
+      <div class="trust-title">Wide Variety</div>
+      <div class="trust-desc">ನೂರಾರು ವಸ್ತುಗಳು ಒಂದೇ ಅಂಗಡಿಯಲ್ಲಿ</div>
+    </div>
+    <div class="trust-card">
+      <div class="trust-card-rule"></div>
+      <div class="trust-title">Trusted Brand</div>
+      <div class="trust-desc">15+ ವರ್ಷಗಳ ವಿಶ್ವಾಸಾರ್ಹ ಸೇವೆ</div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section style="padding: 0 0 36px 0;">
+  <div style="padding: 0 18px 14px;">
+    <div class="section-label">ಗ್ಯಾಲರಿ</div>
+    <h2 class="section-title">A Glimpse Inside</h2>
+  </div>
+  <div class="gallery-strip">
+    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=300&q=70" alt="" loading="lazy" /></div>
+    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1567401893414-76b7b1e5a7a5?w=300&q=70" alt="" loading="lazy" /></div>
+    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=300&q=70" alt="" loading="lazy" /></div>
+    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?w=300&q=70" alt="" loading="lazy" /></div>
+    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1524638431109-93d95c968f03?w=300&q=70" alt="" loading="lazy" /></div>
+  </div>
+</section>
+
+<!-- VISIT -->
+<section class="visit-section">
+  <div class="section-label">ಭೇಟಿ ನೀಡಿ</div>
+  <h2 class="section-title">Visit Us Today</h2>
+  <p class="section-kannada">ನಿಮ್ಮ ಭೇಟಿಗಾಗಿ ಕಾಯುತ್ತಿದ್ದೇವೆ!</p>
+
+  <div class="visit-card">
+    <a class="map-tile"
+       href="https://maps.google.com/?q=Mookambika+Fancy+Fiber+Stores+Nittur+Hosanagar+Shimoga"
+       target="_blank" rel="noopener">
+      <!-- SVG map pin -->
+      <svg viewBox="0 0 36 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M18 0C10.268 0 4 6.268 4 14c0 9.941 14 30 14 30S32 23.941 32 14C32 6.268 25.732 0 18 0Z" fill="#E8500A"/>
+        <circle cx="18" cy="14" r="5" fill="white"/>
+      </svg>
+      <span class="map-tile-label">Open in Google Maps</span>
+    </a>
+
+    <div class="visit-info">
+      <div class="info-row">
+        <div class="info-dot"></div>
+        <div>
+          <div class="info-label">Address / ವಿಳಾಸ</div>
+          <div class="info-value">Mookambika Fancy &amp; Fiber Stores</div>
+          <div class="info-value-kn">ನಿಟ್ಟೂರು, ಹೊಸನಗರ ತಾಲ್ಲೂಕು</div>
+          <div class="info-value-kn">ಶಿವಮೊಗ್ಗ ಜಿಲ್ಲೆ &mdash; 577452</div>
+        </div>
+      </div>
+      <div class="info-row">
+        <div class="info-dot"></div>
+        <div>
+          <div class="info-label">Phone / ಸಂಪರ್ಕ</div>
+          <div class="info-value">6363394616</div>
+          <div class="info-value-kn">ನೇರವಾಗಿ ಕರೆ ಮಾಡಿ</div>
+        </div>
+      </div>
+      <div class="info-row">
+        <div class="info-dot"></div>
+        <div>
+          <div class="info-label">Hours / ವೇಳೆ</div>
+          <div class="info-value">Mon &ndash; Sat: 6 AM &ndash; 11 PM</div>
+          <div class="info-value-kn">ಭಾನುವಾರ: ಹಬ್ಬಕ್ಕೆ ತಕ್ಕಂತೆ ತೆಗೆಯಲಾಗುತ್ತದೆ</div>
+        </div>
+      </div>
+    </div>
+
+    <a class="call-btn" href="tel:6363394616">ಕರೆ ಮಾಡಿ &mdash; 6363394616</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo-text">Mookambika Fancy &amp; Fiber Stores</div>
+  <div class="footer-tagline">ನಿಟ್ಟೂರು, ಹೊಸನಗರ, ಶಿವಮೊಗ್ಗ &mdash; 577452</div>
+  <div class="footer-links">
+    <a href="tel:6363394616">Call</a>
+    <a href="https://maps.google.com/?q=Mookambika+Fancy+Fiber+Stores+Nittur+Hosanagar+Shimoga" target="_blank">Directions</a>
+    <a href="#products">Products</a>
+  </div>
+  <div class="footer-copy">
+    &copy; 2024 Mookambika Fancy &amp; Fiber Stores &middot; Nittur, Hosanagar &middot; All Rights Reserved
+  </div>
+</footer>
+
+<!-- FAB — SVG phone icon, no emoji -->
+<a class="fab" href="tel:6363394616">
+  <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.15 12 19.79 19.79 0 0 1 1.08 3.38 2 2 0 0 1 3.06 1.21h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.09 8.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 21 16.92z"/>
+  </svg>
+  <span>6363394616</span>
+</a>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.product-card, .trust-card, .about-bg, .visit-card, .banner').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(22px)';
+    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    observer.observe(el);
+  });
+
+  const fab = document.querySelector('.fab');
+  new IntersectionObserver((entries) => {
+    fab.style.display = entries[0].isIntersecting ? 'none' : 'flex';
+  }, { threshold: 0.1 }).observe(document.querySelector('footer'));
+</script>
+
+</body>
+</html>
